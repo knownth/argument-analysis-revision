@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Practice identifying conclusions, supporting reasons, hidden assumptions, and value conflicts in everyday arguments.">
+  <title>Think It Through — Argument Analysis</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2c28;
+      --muted: #64736d;
+      --paper: #f6f7f2;
+      --card: #fffefa;
+      --line: #e2e8df;
+      --green: #245c49;
+      --green-dark: #184635;
+      --green-pale: #e8f2eb;
+      --gold: #f1c66c;
+      --shadow: 0 18px 50px rgba(34, 57, 47, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: auto; padding: 22px 28px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 12px; background: var(--green); color: white; font-size: 19px; }
+    .top-note { color: var(--muted); font-size: .88rem; }
+    main { max-width: 900px; margin: 0 auto; padding: 22px 24px 80px; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding: 32px 0 26px; }
+    .eyebrow { margin: 0 0 9px; color: var(--green); font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
+    .hero-copy { max-width: 570px; margin: 14px 0 0; color: var(--muted); font-size: 1.04rem; }
+    .hero-badge { display: grid; width: 104px; height: 104px; place-items: center; border: 1px solid #d5e0d4; border-radius: 50%; color: var(--green); text-align: center; font-size: .76rem; font-weight: 750; line-height: 1.35; transform: rotate(7deg); }
+    .hero-badge span { font-size: 1.5rem; }
+    .progress-card { display: flex; align-items: center; gap: 16px; padding: 15px 19px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.62); }
+    .progress-label { flex: 0 0 auto; color: var(--muted); font-size: .83rem; font-weight: 650; }
+    .progress-track { height: 7px; flex: 1; overflow: hidden; border-radius: 99px; background: #e7ece5; }
+    .progress-fill { width: 25%; height: 100%; border-radius: inherit; background: var(--green); transition: width .25s ease; }
+    .progress-count { min-width: 34px; color: var(--ink); font-size: .83rem; font-weight: 750; text-align: right; }
+    .exercise { margin-top: 21px; padding: clamp(22px, 5vw, 39px); border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+    .question-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .question-number { color: var(--green); font-size: .78rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .topic-tag { padding: 6px 11px; border-radius: 99px; background: var(--green-pale); color: var(--green); font-size: .75rem; font-weight: 700; }
+    h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.45rem, 4vw, 2rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.28; }
+    .scenario { margin: 20px 0 25px; padding: 17px 19px; border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; background: #fbf7ea; color: #38443c; }
+    .scenario-label { display: block; margin-bottom: 5px; color: #85621c; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .scenario p { margin: 0; }
+    .prompts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .prompt { min-width: 0; }
+    .prompt label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .9rem; font-weight: 750; }
+    .prompt-icon { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 7px; background: var(--green-pale); color: var(--green); font-size: .76rem; }
+    textarea { display: block; width: 100%; min-height: 93px; resize: vertical; padding: 12px 13px; border: 1px solid #dce4da; border-radius: 11px; outline: none; background: #fff; color: var(--ink); font-size: .91rem; transition: border-color .15s, box-shadow .15s; }
+    textarea::placeholder { color: #9aa59e; }
+    textarea:focus { border-color: #6b9b80; box-shadow: 0 0 0 3px rgba(74, 128, 94, .12); }
+    .hint { margin: 7px 0 0; color: var(--muted); font-size: .77rem; }
+    .answer-area { margin-top: 25px; }
+    .answer-toggle { display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border: 0; border-radius: 10px; background: var(--green); color: white; font-size: .88rem; font-weight: 750; transition: background .15s, transform .15s; }
+    .answer-toggle:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .answer-toggle:focus-visible, .nav-button:focus-visible, .step-button:focus-visible { outline: 3px solid #94b9a0; outline-offset: 3px; }
+    .answer { margin-top: 17px; padding: 20px; border: 1px solid #d5e6d9; border-radius: 14px; background: #f1f7f1; }
+    .answer[hidden] { display: none; }
+    .answer-heading { margin: 0 0 14px; color: var(--green-dark); font-size: .9rem; font-weight: 800; }
+    .answer-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .answer-list li { padding-left: 13px; border-left: 2px solid #b7d1bd; }
+    .answer-list strong { display: block; margin-bottom: 2px; font-size: .78rem; letter-spacing: .03em; }
+    .answer-list span { color: #46564b; font-size: .9rem; }
+    .compare-note { margin: 15px 0 0; color: var(--muted); font-size: .8rem; }
+    .navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    .nav-group { display: flex; gap: 9px; }
+    .nav-button, .step-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 9px 15px; border: 1px solid #d9e1d7; border-radius: 10px; background: rgba(255,255,255,.68); color: var(--ink); font-size: .85rem; font-weight: 700; }
+    .nav-button:hover:not(:disabled), .step-button:hover { border-color: #a7c1ad; background: white; }
+    .nav-button:disabled { cursor: not-allowed; opacity: .43; }
+    .step-dots { display: flex; justify-content: center; gap: 8px; }
+    .step-button { width: 35px; min-height: 35px; padding: 0; border-radius: 50%; font-size: .8rem; }
+    .step-button[aria-current="step"] { border-color: var(--green); background: var(--green); color: white; }
+    .tip { display: flex; gap: 12px; margin-top: 24px; padding: 16px 18px; border: 1px solid #e8e1cd; border-radius: 13px; background: #fbf8ef; color: #555548; font-size: .84rem; }
+    .tip strong { color: #785d23; }
+    footer { padding: 14px 10px 0; color: #87918a; font-size: .78rem; text-align: center; }
+    @media (max-width: 620px) {
+      .topbar { padding: 16px 19px; }
+      .top-note { display: none; }
+      main { padding: 10px 16px 48px; }
+      .hero { grid-template-columns: 1fr; padding: 28px 0 23px; }
+      .hero-badge { display: none; }
+      .prompts { grid-template-columns: 1fr; gap: 15px; }
+      .progress-card { gap: 10px; padding: 13px; }
+      .progress-label { font-size: .75rem; }
+      .navigation { flex-wrap: wrap; }
+      .step-dots { order: 3; width: 100%; }
+      .nav-group { margin-left: auto; }
+      .nav-button { min-height: 40px; padding: 8px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Think It Through home"><span class="brand-mark" aria-hidden="true">T</span><span>Think It Through</span></a>
+    <span class="top-note">A short critical-thinking practice</span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Reasoning practice · 4 scenarios</p>
+        <h1 id="page-title">Look beneath<br>the argument.</h1>
+        <p class="hero-copy">Every proposal has a conclusion, reasons that support it, and ideas it leaves unsaid. Practice spotting all three—and the values that may be in tension.</p>
+      </div>
+      <div class="hero-badge" aria-hidden="true"><div><span>✳</span><br>Think<br>critically</div></div>
+    </section>
+
+    <section class="progress-card" aria-label="Exercise progress">
+      <span class="progress-label">Your progress</span>
+      <div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><div class="progress-fill"></div></div>
+      <span class="progress-count">1 / 4</span>
+    </section>
+
+    <article class="exercise" aria-live="polite" aria-atomic="true">
+      <div class="question-meta"><span class="question-number">Question 1</span><span class="topic-tag">School & technology</span></div>
+      <h2></h2>
+      <div class="scenario"><span class="scenario-label">The proposal</span><p></p></div>
+      <div class="prompts">
+        <div class="prompt"><label for="conclusion"><span class="prompt-icon" aria-hidden="true">C</span>Conclusion</label><textarea id="conclusion" placeholder="What is the writer recommending?" autocomplete="off"></textarea><p class="hint">What should be done?</p></div>
+        <div class="prompt"><label for="reasons"><span class="prompt-icon" aria-hidden="true">R</span>Supporting reasons</label><textarea id="reasons" placeholder="What reasons are given in support?" autocomplete="off"></textarea><p class="hint">List the key claims that support it.</p></div>
+        <div class="prompt"><label for="assumption"><span class="prompt-icon" aria-hidden="true">A</span>Hidden assumption</label><textarea id="assumption" placeholder="What must be true for the argument to work?" autocomplete="off"></textarea><p class="hint">Look for an unstated link between reasons and conclusion.</p></div>
+        <div class="prompt"><label for="values"><span class="prompt-icon" aria-hidden="true">V</span>Potential value conflict</label><textarea id="values" placeholder="Which important values might be in tension?" autocomplete="off"></textarea><p class="hint">Consider what could be gained—and what could be limited.</p></div>
+      </div>
+      <div class="answer-area">
+        <button class="answer-toggle" type="button" aria-expanded="false" aria-controls="answer"><span aria-hidden="true">✦</span><span>Reveal answer key</span></button>
+        <section class="answer" id="answer" hidden aria-label="Suggested answer">
+          <p class="answer-heading">Suggested answer</p>
+          <ul class="answer-list"></ul>
+          <p class="compare-note">Compare these ideas with your response. Your wording can differ while making the same point.</p>
+        </section>
+      </div>
+    </article>
+
+    <nav class="navigation" aria-label="Question navigation">
+      <div class="step-dots" aria-label="Choose a question"></div>
+      <div class="nav-group"><button class="nav-button" id="previous" type="button" disabled><span aria-hidden="true">←</span> Previous</button><button class="nav-button" id="next" type="button">Next <span aria-hidden="true">→</span></button></div>
+    </nav>
+    <aside class="tip"><span aria-hidden="true">💡</span><div><strong>Study tip</strong><br>Try answering all four prompts before revealing the key. An assumption is not just another reason—it is an unstated belief that helps connect the reasons to the conclusion.</div></aside>
+    <footer>There can be more than one reasonable way to identify an assumption or value conflict.</footer>
+  </main>
+  <script>
+    const questions = [
+      {
+        topic: 'School & technology',
+        title: 'Should smartphones be banned during school hours?',
+        scenario: 'The government proposes banning smartphones during all school hours because smartphones distract students in class, reduce face-to-face communication, and negatively affect academic performance.',
+        conclusion: 'The government should ban smartphones during all school hours.',
+        reasons: ['Smartphones distract students in class.', 'Smartphones reduce face-to-face communication.', 'Smartphones negatively affect academic performance.'],
+        assumption: 'Banning smartphones will effectively address these problems, and students will not simply find alternative distractions.',
+        values: 'Student freedom and autonomy vs. academic discipline and educational effectiveness.'
+      },
+      {
+        topic: 'Community & privacy',
+        title: 'Should the city expand CCTV surveillance?',
+        scenario: 'The city government proposes expanding CCTV surveillance in public areas because CCTV helps deter crime, improves public safety, and assists police investigations.',
+        conclusion: 'The city government should expand CCTV surveillance in public areas.',
+        reasons: ['CCTV helps deter crime.', 'CCTV improves public safety.', 'CCTV assists police investigations.'],
+        assumption: 'Increased surveillance will significantly reduce crime without causing serious negative consequences.',
+        values: 'Public safety and security vs. privacy and individual rights.'
+      },
+      {
+        topic: 'University & community',
+        title: 'Should community service be required to graduate?',
+        scenario: 'A university plans to make community service a graduation requirement because it promotes social responsibility, develops practical skills, and strengthens connections between students and the community.',
+        conclusion: 'Community service should become a graduation requirement.',
+        reasons: ['Community service promotes social responsibility.', 'Community service develops practical skills.', 'Community service strengthens connections between students and the community.'],
+        assumption: 'Mandatory participation will produce the same benefits as voluntary participation.',
+        values: 'Social responsibility and civic engagement vs. individual choice and academic freedom.'
+      },
+      {
+        topic: 'Education & access',
+        title: 'Should printed textbooks be replaced with digital ones?',
+        scenario: 'The Education Unit proposes replacing printed textbooks with digital textbooks because digital textbooks can reduce paper consumption and allow students to access learning materials anywhere.',
+        conclusion: 'Printed textbooks should be replaced with digital textbooks.',
+        reasons: ['Digital textbooks allow students to access learning materials anywhere.', 'Digital textbooks reduce paper consumption.'],
+        assumption: 'All students have adequate access to the devices and internet resources needed to use digital textbooks effectively.',
+        values: 'Technological innovation and environmental sustainability vs. equality of access and learning preferences.'
+      }
+    ];
+
+    const article = document.querySelector('.exercise');
+    const title = article.querySelector('h2');
+    const scenarioText = article.querySelector('.scenario p');
+    const questionNumber = article.querySelector('.question-number');
+    const topicTag = article.querySelector('.topic-tag');
+    const answerList = article.querySelector('.answer-list');
+    const answer = document.querySelector('#answer');
+    const answerToggle = document.querySelector('.answer-toggle');
+    const fields = ['conclusion', 'reasons', 'assumption', 'values'];
+    const progressTrack = document.querySelector('.progress-track');
+    const progressFill = document.querySelector('.progress-fill');
+    const progressCount = document.querySelector('.progress-count');
+    const dots = document.querySelector('.step-dots');
+    let current = 0;
+
+    questions.forEach((_, index) => {
+      const button = document.createElement('button');
+      button.className = 'step-button';
+      button.type = 'button';
+      button.textContent = String(index + 1);
+      button.setAttribute('aria-label', `Go to question ${index + 1}`);
+      button.addEventListener('click', () => showQuestion(index));
+      dots.append(button);
+    });
+
+    function showQuestion(index) {
+      current = index;
+      const q = questions[current];
+      questionNumber.textContent = `Question ${current + 1}`;
+      topicTag.textContent = q.topic;
+      title.textContent = q.title;
+      scenarioText.textContent = q.scenario;
+      answerList.replaceChildren();
+      const entries = [
+        ['Conclusion', q.conclusion],
+        ['Supporting reasons', q.reasons.map((reason) => `• ${reason}`).join(' ')],
+        ['Hidden assumption', q.assumption],
+        ['Potential value conflict', q.values]
+      ];
+      entries.forEach(([label, text]) => {
+        const item = document.createElement('li');
+        const strong = document.createElement('strong');
+        const content = document.createElement('span');
+        strong.textContent = label;
+        content.textContent = text;
+        item.append(strong, content);
+        answerList.append(item);
+      });
+      answer.hidden = true;
+      answerToggle.setAttribute('aria-expanded', 'false');
+      answerToggle.querySelector('span:last-child').textContent = 'Reveal answer key';
+      fields.forEach((field) => { document.getElementById(field).value = ''; });
+      document.querySelector('#previous').disabled = current === 0;
+      document.querySelector('#next').disabled = current === questions.length - 1;
+      progressCount.textContent = `${current + 1} / ${questions.length}`;
+      progressFill.style.width = `${((current + 1) / questions.length) * 100}%`;
+      progressTrack.setAttribute('aria-valuenow', String(current + 1));
+      dots.querySelectorAll('button').forEach((button, i) => {
+        if (i === current) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
+    }
+
+    answerToggle.addEventListener('click', () => {
+      const isExpanded = answerToggle.getAttribute('aria-expanded') === 'true';
+      answer.hidden = isExpanded;
+      answerToggle.setAttribute('aria-expanded', String(!isExpanded));
+      answerToggle.querySelector('span:last-child').textContent = isExpanded ? 'Reveal answer key' : 'Hide answer key';
+    });
+    document.querySelector('#previous').addEventListener('click', () => showQuestion(current - 1));
+    document.querySelector('#next').addEventListener('click', () => showQuestion(current + 1));
+    showQuestion(0);
+  </script>
+</body>
+</html>
